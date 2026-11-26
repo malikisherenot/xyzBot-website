@@ -16,12 +16,12 @@
 
 :root{
   --bg:#ffffff; --panel:#ffffff; --panel2:#f7f7f7; --ink:#171717; --muted:#666666;
-  --purple:#222222; --pink:#444444; --line:#00000018; --green:#333333;
+  --purple:#222222; --line:#00000018;
   --accent: #6f63f5; --accent-2: #7f73ff; --err: #ff7b7b; --ok: #7fd99a;
 }
 :root[data-theme="dark"]{
   --bg:#090711; --panel:#13111a; --panel2:#1a1822; --ink:#ffffff; --muted:#a0a0a0;
-  --purple:#d8b4ff; --pink:#f472b6; --line:#ffffff18; --green:#4ade80;
+  --purple:#d8b4ff; --line:#ffffff18;
   --accent: #7f73ff; --accent-2: #9d93ff; --err: #ff7b7b; --ok: #7fd99a;
 }
 
@@ -47,7 +47,6 @@ h1{font-size:clamp(54px,8vw,92px);line-height:.94;letter-spacing:-.075em;margin:
 .lead{font-size:18px;color:var(--muted);max-width:570px;margin:0 0 30px}
 .actions{display:flex;gap:13px;flex-wrap:wrap}.action-stack{flex-direction:column;align-items:flex-start;gap:10px}.action-stack .btn{min-width:220px}.discord-btn{background:var(--panel);border:1px solid var(--line);color:var(--ink)}.discord-btn:hover{background:var(--panel2)}.discord-btn svg{width:19px;height:19px}.releases-link{font:12px Roboto,Arial,sans-serif;color:var(--muted);padding:2px 4px}.releases-link:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s transform,.2s box-shadow,.2s background;cursor:pointer}.btn:hover{transform:translateY(-3px)}.primary{background:var(--ink);color:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px var(--line)}.secondary{background:var(--panel);border-color:var(--line);color:var(--ink)}.btn svg{width:17px;height:17px}
-.meta{display:flex;gap:22px;margin-top:24px;color:var(--muted);font:12px Roboto,Arial,sans-serif;flex-wrap:wrap}.meta b{color:var(--ink);font-weight:500}
 section{padding:40px 0}.eyebrow{font:11px Roboto,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}h2{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.05em;margin:12px 0 14px}.sub{color:var(--muted);max-width:620px;margin:0}
 #features{padding-top:20px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0}.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:205px;transition:.2s}.feature:hover{border-color:var(--muted);transform:translateY(-4px)}.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--bg);margin-bottom:20px}.ico svg{width:21px;height:21px}.feature h3{margin:0 0 7px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px}
@@ -56,9 +55,9 @@ section{padding:40px 0}.eyebrow{font:11px Roboto,Arial,sans-serif;letter-spacing
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:35px}.info{border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:23px}.info h3{margin:0 0 12px}.info p{margin:0;color:var(--muted);font-size:14px}.key{font:12px Roboto,Arial,sans-serif;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);margin-right:8px}
 .download{padding:55px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,var(--panel),var(--panel2));display:flex;justify-content:space-between;align-items:center;gap:30px}.download h2{margin-top:10px}.download p{color:var(--muted);margin:0}.download .actions{flex-shrink:0}.download .action-stack{align-items:stretch}
 .notice{margin-top:18px;border-left:2px solid var(--muted);padding:12px 16px;background:var(--panel2);color:var(--muted);font-size:13px}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;margin-top:40px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:var(--ink)}
 @media(max-width:800px){.hero{padding:50px 0 0}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:30px}.download{padding:35px;display:block}.download .actions{margin-top:24px}}
-@media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}nav{height:70px}.navlinks{display:none}.brand small{display:none}.hero{padding-top:40px}h1{font-size:59px}.lead{font-size:16px}.grid,.info-grid{grid-template-columns:1fr}.feature{min-height:0}.stripin{gap:12px}.stripin span{width:45%}section{padding:30px 0}.download{padding:27px}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}nav{height:70px}.navlinks{display:none}.brand small{display:none}.hero{padding-top:40px}h1{font-size:59px}.lead{font-size:16px}.grid,.info-grid{grid-template-columns:1fr}.feature{min-height:0}section{padding:30px 0}.download{padding:27px}}
 .btn.primary{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}.btn.primary svg{color:var(--bg)!important}
 
 /* ---- Theme Toggle ---- */
@@ -86,7 +85,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 :root[data-theme="dark"] .theme-toggle .sun svg { opacity: 0; }
 
 /* ---- Converter View ---- */
-#converter-view { min-height: calc(100vh - 200px); }
+#converter-page { display: none; min-height: calc(100vh - 200px); padding-top: 60px; padding-bottom: 60px; }
 #converter-app {
   background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
   padding: 30px; max-width: 500px; margin: 0 auto;
@@ -115,6 +114,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </head>
 <body>
 
+<!-- Theme Toggle -->
 <button id="theme" class="theme-toggle" type="button" aria-label="Toggle theme">
   <div class="icon moon">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -136,84 +136,88 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 </button>
 
+<!-- Header -->
 <header class="wrap">
-<nav>
-<div class="nav-left">
-<button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-</button>
-<div class="dropdown" id="dropdownMenu">
-<a id="menu-home">Home</a>
-<a id="menu-features">Features</a>
-<a id="menu-converter">Converter</a>
-<a id="menu-download">Downloads</a>
-</div>
-<a class="brand" id="brand-home"><span>xyzBot<small>GEODE MOD · GD 2.2081</small></span></a>
-</div>
-<div class="navlinks"><a id="nav-features">Features</a><a id="nav-compatibility">Compatibility</a><a id="nav-download">Download</a></div>
-<!-- GitHub button removed -->
-</nav>
+  <nav>
+    <div class="nav-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="dropdown" id="dropdownMenu">
+        <a data-target="home">Home</a>
+        <a data-target="features">Features</a>
+        <a data-target="converter">Converter</a>
+        <a data-target="download">Downloads</a>
+      </div>
+      <a class="brand" data-target="home"><span>xyzBot<small>GEODE MOD · GD 2.2081</small></span></a>
+    </div>
+    <div class="navlinks">
+      <a data-target="features">Features</a>
+      <a data-target="compatibility">Compatibility</a>
+      <a data-target="download">Download</a>
+    </div>
+    <!-- GitHub button removed as requested -->
+  </nav>
 </header>
 
-<div id="site-content">
-<main>
-<div class="wrap hero">
-<h1>All-in-one bot<br><span class="gradient">for geometry dash</span></h1>
-<p class="lead">A feature-packed Geometry Dash macro bot. Record inputs, replay with multiple accuracy modes, inspect gameplay and render videos — all powered by Geode</p>
-<div class="actions action-stack">
-<a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg> Download mod</a>
-<a class="btn discord-btn" href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.55 1.12a16.8 16.8 0 0 0-5.3 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.45 9.5.68 13.6 1.06 17.65a18.2 18.2 0 0 0 5.52 2.8l1.2-1.96c-.66-.24-1.29-.55-1.88-.91l.46-.36c3.62 1.68 7.54 1.68 11.12 0l.47.36c-.6.36-1.23.67-1.9.91l1.2 1.96a18.2 18.2 0 0 0 5.53-2.8c.45-4.7-.77-8.76-3.08-12.35ZM8.5 15.2c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>Join the Discord</a>
-<a class="releases-link" href="https://github.com/malikisherenot/xyzBot/releases" target="_blank" rel="noreferrer">View all releases ↗</a>
-</div>
-</div>
-<section id="features" class="wrap">
-<div class="grid">
-<article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m10 8 6 4-6 4z"/></svg></div><h3>Record & replay</h3><p>Capture inputs and replay them with a macro library, search, merge, editor and autosave</p></article>
-<article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-7"/></svg></div><h3>Accuracy options</h3><p>Choose Vanilla, Input Fixes, Frame Fixes or Anchor Fixes for different replay behaviour</p></article>
-<article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h3>Macro formats</h3><p>Import macros from several popular tools and formats, including GDR, xdBot, Echo and more</p></article>
-<article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div><h3>Gameplay visuals</h3><p>Inspect hitboxes, hitbox trails, trajectory previews and 21+ on-screen labels</p></article>
-<article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>Video rendering</h3><p>Render gameplay videos with configurable output options. Android rendering requires the FFmpeg API mod</p></article>
-<article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18M5 5l14 14M19 5 5 19"/></svg></div><h3>Assist toolkit</h3><p>Includes tools such as a frame stepper, TPS bypass, speedhack and noclip</p></article>
-</div>
-</section>
-<section class="wrap">
-<div class="split">
-<div><div class="chips"><span class="chip">Macro editor</span><span class="chip">Autosave</span><span class="chip">Macro merge</span><span class="chip">Search library</span><span class="chip">Frame stepper</span><span class="chip">Trajectory preview</span></div></div>
-<div class="modebox"><div class="mode"><b>Vanilla</b></div><div class="mode"><b>Input Fixes</b></div><div class="mode"><b>Frame Fixes</b></div><div class="mode"><b>Anchor Fixes</b></div></div>
-</div>
-</section>
-<section id="compatibility" class="wrap">
-<div class="eyebrow">GETTING STARTED</div>
-<div class="info-grid">
-<div class="info"><h3>Supported platforms</h3><p>Windows · Android (32-bit & 64-bit) · macOS</p></div>
-<div class="info"><h3>Quick controls</h3><p><span class="key">F6</span> Open / close menu<br><br><span class="key">F7</span> Step one frame forward<br><br><span class="key">F9</span> Step one frame back</p></div>
-<div class="info"><h3>Import formats</h3><p>.xyz · .gdr · .gdr.json · .gdr2 · .json · .xd · .slc · .tcm · .echo · .omega · .txt · .csv</p></div>
-<div class="info"><h3>Build & source</h3><p>Open-source project under GPL-3.0. Browse the code, report bugs or check the release history on GitHub</p></div>
-</div>
-</section>
-<section id="download" class="wrap">
-<div class="download"><div><h2>Get xyzBot</h2><p>Download the latest public Geode release</p></div><div class="actions action-stack"><a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode">↓ Download mod</a><a class="btn discord-btn" href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.55 1.12a16.8 16.8 0 0 0-5.3 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.45 9.5.68 13.6 1.06 17.65a18.2 18.2 0 0 0 5.52 2.8l1.2-1.96c-.66-.24-1.29-.55-1.88-.91l.46-.36c3.62 1.68 7.54 1.68 11.12 0l.47.36c-.6.36-1.23.67-1.9.91l1.2 1.96a18.2 18.2 0 0 0 5.53-2.8c.45-4.7-.77-8.76-3.08-12.35ZM8.5 15.2c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>Join the Discord</a><a class="releases-link" href="https://github.com/malikisherenot/xyzBot" target="_blank" rel="noreferrer">View source ↗</a></div></div>
-<div class="notice"><strong>Showcase disclaimer:</strong> xyzBot is a cheat mod intended for showcase purposes. Do not use it to submit runs to leaderboards or lists that forbid bots</div>
-</section>
-</main>
+<!-- Main Site Content -->
+<div id="main-page">
+  <main>
+    <div class="wrap hero">
+      <h1>All-in-one bot<br><span class="gradient">for geometry dash</span></h1>
+      <p class="lead">A feature-packed Geometry Dash macro bot. Record inputs, replay with multiple accuracy modes, inspect gameplay and render videos — all powered by Geode</p>
+      <div class="actions action-stack">
+        <a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg> Download mod</a>
+        <a class="btn discord-btn" href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.55 1.12a16.8 16.8 0 0 0-5.3 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.45 9.5.68 13.6 1.06 17.65a18.2 18.2 0 0 0 5.52 2.8l1.2-1.96c-.66-.24-1.29-.55-1.88-.91l.46-.36c3.62 1.68 7.54 1.68 11.12 0l.47.36c-.6.36-1.23.67-1.9.91l1.2 1.96a18.2 18.2 0 0 0 5.53-2.8c.45-4.7-.77-8.76-3.08-12.35ZM8.5 15.2c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>Join the Discord</a>
+        <a class="releases-link" href="https://github.com/malikisherenot/xyzBot/releases" target="_blank" rel="noreferrer">View all releases ↗</a>
+      </div>
+    </div>
+    
+    <section id="features" class="wrap">
+      <div class="grid">
+        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m10 8 6 4-6 4z"/></svg></div><h3>Record & replay</h3><p>Capture inputs and replay them with a macro library, search, merge, editor and autosave</p></article>
+        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-7"/></svg></div><h3>Accuracy options</h3><p>Choose Vanilla, Input Fixes, Frame Fixes or Anchor Fixes for different replay behaviour</p></article>
+        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h3>Macro formats</h3><p>Import macros from several popular tools and formats, including GDR, xdBot, Echo and more</p></article>
+        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div><h3>Gameplay visuals</h3><p>Inspect hitboxes, hitbox trails, trajectory previews and 21+ on-screen labels</p></article>
+        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>Video rendering</h3><p>Render gameplay videos with configurable output options. Android rendering requires the FFmpeg API mod</p></article>
+        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18M5 5l14 14M19 5 5 19"/></svg></div><h3>Assist toolkit</h3><p>Includes tools such as a frame stepper, TPS bypass, speedhack and noclip</p></article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="split">
+        <div><div class="chips"><span class="chip">Macro editor</span><span class="chip">Autosave</span><span class="chip">Macro merge</span><span class="chip">Search library</span><span class="chip">Frame stepper</span><span class="chip">Trajectory preview</span></div></div>
+        <div class="modebox"><div class="mode"><b>Vanilla</b></div><div class="mode"><b>Input Fixes</b></div><div class="mode"><b>Frame Fixes</b></div><div class="mode"><b>Anchor Fixes</b></div></div>
+      </div>
+    </section>
+
+    <section id="compatibility" class="wrap">
+      <div class="eyebrow">GETTING STARTED</div>
+      <div class="info-grid">
+        <div class="info"><h3>Supported platforms</h3><p>Windows · Android (32-bit & 64-bit) · macOS</p></div>
+        <div class="info"><h3>Quick controls</h3><p><span class="key">F6</span> Open / close menu<br><br><span class="key">F7</span> Step one frame forward<br><br><span class="key">F9</span> Step one frame back</p></div>
+        <div class="info"><h3>Import formats</h3><p>.xyz · .gdr · .gdr.json · .gdr2 · .json · .xd · .slc · .tcm · .echo · .omega · .txt · .csv</p></div>
+        <div class="info"><h3>Build & source</h3><p>Open-source project under GPL-3.0. Browse the code, report bugs or check the release history on GitHub</p></div>
+      </div>
+    </section>
+
+    <section id="download" class="wrap">
+      <div class="download"><div><h2>Get xyzBot</h2><p>Download the latest public Geode release</p></div><div class="actions action-stack"><a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode">↓ Download mod</a><a class="btn discord-btn" href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.55 1.12a16.8 16.8 0 0 0-5.3 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.45 9.5.68 13.6 1.06 17.65a18.2 18.2 0 0 0 5.52 2.8l1.2-1.96c-.66-.24-1.29-.55-1.88-.91l.46-.36c3.62 1.68 7.54 1.68 11.12 0l.47.36c-.6.36-1.23.67-1.9.91l1.2 1.96a18.2 18.2 0 0 0 5.53-2.8c.45-4.7-.77-8.76-3.08-12.35ZM8.5 15.2c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>Join the Discord</a><a class="releases-link" href="https://github.com/malikisherenot/xyzBot" target="_blank" rel="noreferrer">View source ↗</a></div></div>
+      <div class="notice"><strong>Showcase disclaimer:</strong> xyzBot is a cheat mod intended for showcase purposes. Do not use it to submit runs to leaderboards or lists that forbid bots</div>
+    </section>
+  </main>
 </div>
 
-<!-- Converter View (Hidden by default) -->
-<div id="converter-view" style="display: none;">
-  <div class="wrap" style="padding-top: 60px; padding-bottom: 100px;">
-    <div class="eyebrow" style="text-align: center; margin-bottom: 12px;">WEB TOOL</div>
-    <h2 style="text-align: center; margin-bottom: 30px;">Macro Converter</h2>
-    <div id="converter-app">
-      <h3>xyz converter</h3>
-      <label id="drop" for="file">Drop a macro here or tap to choose one</label>
-      <input id="file" type="file">
-      <label for="to">Convert to</label>
-      <select id="to"></select>
-      <button id="go" disabled>Convert</button>
-      <div id="msg"></div>
-    </div>
-    <div style="text-align: center; margin-top: 40px;">
-      <a class="btn secondary" id="back-home" style="cursor:pointer;">← Back to Home</a>
-    </div>
-  </div>
-</div>
+<!-- Converter Page (Hidden by default, shown via menu) -->
+<div id="converter-page" class="wrap">
+  <div class="eyebrow" style="text-align: center; margin-bottom: 12px;">WEB TOOL</div>
+  <h2 style="text-align: center; margin-bottom: 30px;">Macro Converter</h2>
+  
+  <div id="converter-app">
+    <h3>xyz converter</h3>
+    <label id="drop" for="file">Drop a macro here or tap to choose one</label>
+    <input id="file" type="file">
+    <label for="to">Convert to</label>
+    <select id="to"></select>
+    <button id="go" disabled>Convert</button>
+    <
