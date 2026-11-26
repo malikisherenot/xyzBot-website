@@ -353,6 +353,7 @@ footer { margin-top: 18px; padding: 18px 0; }
   </div>
 </footer>
 
+<script src="converter.js"></script>
 <script>
 (() => {
   const root = document.documentElement;
@@ -453,6 +454,102 @@ footer { margin-top: 18px; padding: 18px 0; }
       }
     });
   });
+
+  // Macro converter UI: connect the page controls to converter.js.
+  const converterFile = document.getElementById('file');
+  const converterDrop = document.getElementById('drop');
+  const converterSelect = document.getElementById('to');
+  const converterGo = document.getElementById('go');
+  const converterMsg = document.getElementById('msg');
+  let selectedMacroFile = null;
+
+  if (converterSelect && converterGo && converterFile && converterMsg) {
+    const engine = window.xyzConv;
+
+    if (!engine || !Array.isArray(engine.FORMATS)) {
+      converterMsg.textContent = 'Converter engine could not be loaded. Make sure converter.js is in the same folder as index.html.';
+      converterMsg.className = 'err';
+      converterGo.disabled = true;
+    } else {
+      converterSelect.replaceChildren();
+      engine.FORMATS.forEach((format) => {
+        const option = document.createElement('option');
+        option.value = format.id;
+        option.textContent = format.label;
+        converterSelect.appendChild(option);
+      });
+
+      const showMessage = (message, type = '') => {
+        converterMsg.textContent = message;
+        converterMsg.className = type;
+      };
+
+      const setFile = (file) => {
+        if (!file) return;
+        selectedMacroFile = file;
+        converterGo.disabled = false;
+        if (converterDrop) converterDrop.textContent = file.name;
+        showMessage(`Selected: ${file.name}`);
+      };
+
+      converterFile.addEventListener('change', () => {
+        setFile(converterFile.files && converterFile.files[0]);
+      });
+
+      if (converterDrop) {
+        converterDrop.addEventListener('dragover', (event) => {
+          event.preventDefault();
+          converterDrop.classList.add('over');
+        });
+        converterDrop.addEventListener('dragleave', () => {
+          converterDrop.classList.remove('over');
+        });
+        converterDrop.addEventListener('drop', (event) => {
+          event.preventDefault();
+          converterDrop.classList.remove('over');
+          setFile(event.dataTransfer && event.dataTransfer.files[0]);
+        });
+      }
+
+      converterGo.addEventListener('click', async () => {
+        if (!selectedMacroFile) {
+          showMessage('Choose a macro file first.', 'err');
+          return;
+        }
+
+        const format = engine.FORMATS.find((item) => item.id === converterSelect.value);
+        if (!format) {
+          showMessage('Choose a valid output format.', 'err');
+          return;
+        }
+
+        converterGo.disabled = true;
+        showMessage('Converting…');
+
+        try {
+          const bytes = new Uint8Array(await selectedMacroFile.arrayBuffer());
+          const parsed = engine.parse(bytes, selectedMacroFile.name);
+          const output = format.write(parsed.macro);
+          const blob = new Blob([output], { type: 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const baseName = selectedMacroFile.name.replace(/\.[^.]+(?:\.[^.]+)?$/, '') || 'macro';
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `${baseName}${format.ext}`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showMessage(`Converted successfully to ${format.ext}.`, 'ok');
+        } catch (error) {
+          showMessage(error && error.message ? error.message : 'Conversion failed. Check that the selected file is a supported macro.', 'err');
+        } finally {
+          converterGo.disabled = false;
+        }
+      });
+    }
+  }
+
 })();
 </script>
 
