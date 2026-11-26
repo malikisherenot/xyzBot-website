@@ -8,26 +8,30 @@
 <title>xyzBot — Geometry Dash Macro Bot</title>
 <link rel="icon" type="image/png" href="logo.png">
 <script>
-  /* Apply saved theme before first paint */
-  try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  try {
+    const t = localStorage.getItem('theme');
+    document.documentElement.dataset.theme = t ? t : 'dark';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'dark';
+  }
 </script>
 <style>
 @font-face{font-family:Roboto;src:url('Roboto-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:Roboto;src:url('Roboto-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:Roboto;src:url('Roboto-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
 
-:root{
-  --bg:#ffffff; --panel:#ffffff; --panel2:#f7f7f7; --ink:#171717; --muted:#666666;
-  --purple:#222222; --line:#00000018;
-  --accent: #6f63f5; --accent-2: #7f73ff; --err: #ff7b7b; --ok: #7fd99a;
-}
-:root[data-theme="dark"]{
+:root[data-theme="dark"] {
   --bg:#090711; --panel:#13111a; --panel2:#1a1822; --ink:#ffffff; --muted:#a0a0a0;
   --purple:#d8b4ff; --line:#ffffff18;
   --accent: #7f73ff; --accent-2: #9d93ff; --err: #ff7b7b; --ok: #7fd99a;
 }
+:root[data-theme="light"] {
+  --bg:#ffffff; --panel:#ffffff; --panel2:#f7f7f7; --ink:#171717; --muted:#666666;
+  --purple:#222222; --line:#00000018;
+  --accent: #6f63f5; --accent-2: #7f73ff; --err: #ff7b7b; --ok: #7fd99a;
+}
 
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden;transition:background-color .3s ease, color .3s ease}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#00000005 1px,transparent 1px),linear-gradient(90deg,#00000005 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-:root[data-theme="dark"] body:before{background:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+:root[data-theme="light"] body:before{background:linear-gradient(#00000005 1px,transparent 1px),linear-gradient(90deg,#00000005 1px,transparent 1px)}
 a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
 header.wrap{position:relative;z-index:100}
 nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -40,7 +44,6 @@ nav{height:82px;display:flex;align-items:center;justify-content:space-between;bo
 .dropdown a{padding:10px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink);transition:background .2s; cursor:pointer;}
 .dropdown a:hover{background:var(--panel2)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;cursor:pointer}.brand img{width:38px;height:38px;object-fit:contain}.brand span{font-size:19px}.brand small{font:11px Roboto,Arial,sans-serif;color:var(--purple);display:block;letter-spacing:.12em}
-.navlinks{display:flex;gap:30px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--ink);cursor:pointer;}
 .hero{padding:80px 0 0;display:block}
 h1{font-size:clamp(54px,8vw,92px);line-height:.94;letter-spacing:-.075em;margin:24px 0 24px;font-weight:700}
 .gradient{background:none;color:var(--ink)}
@@ -57,34 +60,32 @@ section{padding:40px 0}.eyebrow{font:11px Roboto,Arial,sans-serif;letter-spacing
 .notice{margin-top:18px;border-left:2px solid var(--muted);padding:12px 16px;background:var(--panel2);color:var(--muted);font-size:13px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;margin-top:40px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:var(--ink)}
 @media(max-width:800px){.hero{padding:50px 0 0}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:30px}.download{padding:35px;display:block}.download .actions{margin-top:24px}}
-@media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}nav{height:70px}.navlinks{display:none}.brand small{display:none}.hero{padding-top:40px}h1{font-size:59px}.lead{font-size:16px}.grid,.info-grid{grid-template-columns:1fr}.feature{min-height:0}section{padding:30px 0}.download{padding:27px}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}nav{height:70px}.brand small{display:none}.hero{padding-top:40px}h1{font-size:59px}.lead{font-size:16px}.grid,.info-grid{grid-template-columns:1fr}.feature{min-height:0}section{padding:30px 0}.download{padding:27px}}
 .btn.primary{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}.btn.primary svg{color:var(--bg)!important}
 
-/* ---- Theme Toggle ---- */
 .theme-toggle {
-  position: fixed; top: 16px; right: 16px; z-index: 100;
+  position: fixed; top: 16px; right: 16px; z-index: 9999;
   width: 60px; height: 32px; border-radius: 16px;
-  background: #e2e2ea; border: 1px solid #d0d0da;
+  background: #1a1a21; border: 1px solid #2c2c36;
   display: flex; align-items: center; justify-content: space-between;
   padding: 4px; cursor: pointer; transition: background-color 0.3s, border-color 0.3s;
 }
-:root[data-theme="dark"] .theme-toggle { background: #1a1a21; border-color: #2c2c36; }
+:root[data-theme="light"] .theme-toggle { background: #e2e2ea; border-color: #d0d0da; }
 .theme-toggle:hover { border-color: var(--accent-2); }
 .theme-toggle .icon {
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden;
 }
-.theme-toggle .moon { width: 6px; height: 6px; background: #aaa; color: transparent; margin-left: 10px; }
-:root[data-theme="dark"] .theme-toggle .moon { width: 24px; height: 24px; background: #0d0d10; color: #e0e0e0; margin-left: 0; }
-.theme-toggle .sun { width: 24px; height: 24px; background: #fff; color: #1b1b22; }
-:root[data-theme="dark"] .theme-toggle .sun { width: 6px; height: 6px; background: #555; color: transparent; margin-right: 10px; }
+.theme-toggle .moon { width: 24px; height: 24px; background: #0d0d10; color: #e0e0e0; margin-left: 0; }
+:root[data-theme="light"] .theme-toggle .moon { width: 6px; height: 6px; background: #aaa; color: transparent; margin-left: 10px; }
+.theme-toggle .sun { width: 6px; height: 6px; background: #555; color: transparent; margin-right: 10px; }
+:root[data-theme="light"] .theme-toggle .sun { width: 24px; height: 24px; background: #fff; color: #1b1b22; margin-right: 0; }
 .theme-toggle .icon svg { width: 14px; height: 14px; transition: opacity 0.3s; }
-.theme-toggle .moon svg { opacity: 0; }
-:root[data-theme="dark"] .theme-toggle .moon svg { opacity: 1; }
-.theme-toggle .sun svg { opacity: 1; }
-:root[data-theme="dark"] .theme-toggle .sun svg { opacity: 0; }
+.theme-toggle .moon svg { opacity: 1; }
+:root[data-theme="light"] .theme-toggle .moon svg { opacity: 0; }
+.theme-toggle .sun svg { opacity: 0; }
+:root[data-theme="light"] .theme-toggle .sun svg { opacity: 1; }
 
-/* ---- Converter View ---- */
 #converter-page { display: none; min-height: calc(100vh - 200px); padding-top: 60px; padding-bottom: 60px; }
 #converter-app {
   background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
@@ -110,11 +111,118 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 #converter-app #msg { margin-top: 14px; min-height: 20px; font-size: 13px; color: var(--muted); word-break: break-word; }
 #converter-app #msg.err { color: var(--err); }
 #converter-app #msg.ok { color: var(--ok); }
+
+/* Tighter vertical spacing between page sections */
+.hero { padding-top: 36px; }
+h1 { margin-top: 14px; margin-bottom: 16px; }
+.lead { margin-bottom: 20px; }
+section { padding-top: 15px; padding-bottom: 15px; }
+#features { padding-top: 8px; }
+.chips { margin-top: 12px; }
+.info-grid { margin-top: 20px; }
+.download { padding: 30px; }
+footer { margin-top: 18px; padding: 18px 0; }
+#converter-page { min-height: calc(100vh - 150px); padding-top: 32px; padding-bottom: 32px; }
+#converter-page h2 { margin-bottom: 20px !important; }
+#converter-page .btn.secondary { margin-top: 0; }
+@media(max-width:800px) {
+  .hero { padding-top: 34px; }
+  section { padding-top: 15px; padding-bottom: 15px; }
+  .download { padding: 28px; }
+}
+@media(max-width:560px) {
+  .hero { padding-top: 28px; }
+  section { padding-top: 14px; padding-bottom: 14px; }
+  .download { padding: 22px; }
+  footer { margin-top: 16px; }
+}
+
+/* Supplied download icon */
+.btn.primary .download-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  display: block;
+}
+:root[data-theme="light"] .btn.primary .download-icon {
+  filter: invert(1);
+}
+
+/* Floating back-to-top button */
+#backToTop {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9998;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+#backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+#backToTop:hover { transform: translateY(-3px); }
+#backToTop svg { width: 20px; height: 20px; }
+@media(max-width:560px) {
+  #backToTop { right: 16px; bottom: 16px; }
+}
+
+
+/* Subtle interface animations */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero h1, .hero .lead, .hero .actions {
+  animation: riseIn .55s ease both;
+}
+.hero .lead { animation-delay: .08s; }
+.hero .actions { animation-delay: .16s; }
+.dropdown.show { animation: menuIn .16s ease both; }
+.feature, .info, .modebox, .download {
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.feature:hover, .info:hover { box-shadow: 0 10px 26px rgba(0,0,0,.10); }
+.btn:active, .menu-btn:active, #backToTop:active { transform: scale(.97); }
+.chip { transition: transform .18s ease, border-color .18s ease, color .18s ease; }
+.chip:hover { transform: translateY(-2px); border-color: var(--muted); color: var(--ink); }
+.releases-link { transition: color .2s ease, opacity .2s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .feature, .info { opacity: 0; transform: translateY(10px); }
+  .feature.in-view, .info.in-view { opacity: 1; transform: translateY(0); }
+  .feature:nth-child(2), .info:nth-child(2) { transition-delay: .05s; }
+  .feature:nth-child(3), .info:nth-child(3) { transition-delay: .1s; }
+  .feature:nth-child(4) { transition-delay: .03s; }
+  .feature:nth-child(5) { transition-delay: .08s; }
+  .feature:nth-child(6) { transition-delay: .13s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
 
-<!-- Theme Toggle -->
 <button id="theme" class="theme-toggle" type="button" aria-label="Toggle theme">
   <div class="icon moon">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -136,7 +244,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 </button>
 
-<!-- Header -->
+
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
 <header class="wrap">
   <nav>
     <div class="nav-left">
@@ -149,25 +263,18 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
         <a data-target="converter">Converter</a>
         <a data-target="download">Downloads</a>
       </div>
-      <a class="brand" data-target="home"><span>xyzBot<small>GEODE MOD · GD 2.2081</small></span></a>
+      <a class="brand" data-target="home"><span>xyzBot</span></a>
     </div>
-    <div class="navlinks">
-      <a data-target="features">Features</a>
-      <a data-target="compatibility">Compatibility</a>
-      <a data-target="download">Download</a>
-    </div>
-    <!-- GitHub button removed as requested -->
   </nav>
 </header>
 
-<!-- Main Site Content -->
 <div id="main-page">
   <main>
     <div class="wrap hero">
       <h1>All-in-one bot<br><span class="gradient">for geometry dash</span></h1>
       <p class="lead">A feature-packed Geometry Dash macro bot. Record inputs, replay with multiple accuracy modes, inspect gameplay and render videos — all powered by Geode</p>
       <div class="actions action-stack">
-        <a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg> Download mod</a>
+        <a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode"><img class="download-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACa0lEQVR4AXRTgXXrMAg8Mkm9SbrJzyb/T9J2kmQUb8K/O7BN4pQnwXEgkCX5gleJQTRuw8CBgMZtsEsTNoFzgwTFUdoapgqWdrhZGxPYekJiPt80UBCOGr2oO/37Odz5NvnUZ3xBjECwzjZi8Hklq0mDwU8cmDIaYGwsR04OftCEM4vuPg4+cHE/q6wdGaMky1hPfmIH5+aasOEduIbVm1VOauWcN/i0LGujnVpH5KQsqo2pYn7RndH5M2lS1cBMjLN+xi7VyqarnfAkOqfuwI67GLWqJ4n8sJ/SfeEuZKwY8+LusFJeZn2BSa8y0pXZC+hJarEKYZeq9sGcL3LMyZVWy2ysGJS9pPRp+ohuPDMtVCHuErOJcBUPKOfmelYoceHoZ4ohTkq9hJXqE4g1ARVkEwdBcXHyKzex0K9BQmDPolNfYKaj0yRWfvcnw7Rgkw4GeCwQt3ATAFVHIDkw/wMR3IUMdwhNYpak7qFC/BLIwuLGWBrTHCXpqIYmITAvWbvSdCCkW3H5ioCaPEgLL7TosGBhI6jGdSNGA5YBxav8BOlo5Ja70tNxLUgisjZWPEhRni7QRGD8ByjxgpnUuY7GVptesgVNj15Br3kT2x3YiacFzNxH7AiVk7C0MT6pDtYrspMPG+APXqR5s8bdsc3BA1dwC8zRXUFSd1CZPyI4v3gozOFp1IkUJslROBkrp3xEsoSwXw/xD/uwFPoOFAIeAdxAy1mj+DMuZuhO9F+d/+h9ewsI1BFBEnol3+T4HCPIBHHIUnHQAxTYMYAds6i+V8/3L4acX5GDTJd9NmJqY0ZwdbwRdS068R8AAP//Py6kUQAAAAZJREFUAwBqQK43GlrFoQAAAABJRU5ErkJggg==" alt="" aria-hidden="true"> Download mod</a>
         <a class="btn discord-btn" href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.55 1.12a16.8 16.8 0 0 0-5.3 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.45 9.5.68 13.6 1.06 17.65a18.2 18.2 0 0 0 5.52 2.8l1.2-1.96c-.66-.24-1.29-.55-1.88-.91l.46-.36c3.62 1.68 7.54 1.68 11.12 0l.47.36c-.6.36-1.23.67-1.9.91l1.2 1.96a18.2 18.2 0 0 0 5.53-2.8c.45-4.7-.77-8.76-3.08-12.35ZM8.5 15.2c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>Join the Discord</a>
         <a class="releases-link" href="https://github.com/malikisherenot/xyzBot/releases" target="_blank" rel="noreferrer">View all releases ↗</a>
       </div>
@@ -176,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <section id="features" class="wrap">
       <div class="grid">
         <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m10 8 6 4-6 4z"/></svg></div><h3>Record & replay</h3><p>Capture inputs and replay them with a macro library, search, merge, editor and autosave</p></article>
-        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-7"/></svg></div><h3>Accuracy options</h3><p>Choose Vanilla, Input Fixes, Frame Fixes or Anchor Fixes for different replay behaviour</p></article>
+        <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-7"/></svg></div><h3>Accuracy options</h3><p>Choose Vanilla, Input Fixes, Frame Fixes or Delta Fixes for different replay behaviour</p></article>
         <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h3>Macro formats</h3><p>Import macros from several popular tools and formats, including GDR, xdBot, Echo and more</p></article>
         <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div><h3>Gameplay visuals</h3><p>Inspect hitboxes, hitbox trails, trajectory previews and 21+ on-screen labels</p></article>
         <article class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>Video rendering</h3><p>Render gameplay videos with configurable output options. Android rendering requires the FFmpeg API mod</p></article>
@@ -187,7 +294,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <section class="wrap">
       <div class="split">
         <div><div class="chips"><span class="chip">Macro editor</span><span class="chip">Autosave</span><span class="chip">Macro merge</span><span class="chip">Search library</span><span class="chip">Frame stepper</span><span class="chip">Trajectory preview</span></div></div>
-        <div class="modebox"><div class="mode"><b>Vanilla</b></div><div class="mode"><b>Input Fixes</b></div><div class="mode"><b>Frame Fixes</b></div><div class="mode"><b>Anchor Fixes</b></div></div>
+        <div class="modebox">
+          <div class="mode"><b>Vanilla</b></div>
+          <div class="mode"><b>Input Fixes</b></div>
+          <div class="mode"><b>Frame Fixes</b></div>
+          <div class="mode"><b>Delta Fixes</b></div>
+        </div>
       </div>
     </section>
 
@@ -202,13 +314,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     </section>
 
     <section id="download" class="wrap">
-      <div class="download"><div><h2>Get xyzBot</h2><p>Download the latest public Geode release</p></div><div class="actions action-stack"><a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode">↓ Download mod</a><a class="btn discord-btn" href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.55 1.12a16.8 16.8 0 0 0-5.3 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.45 9.5.68 13.6 1.06 17.65a18.2 18.2 0 0 0 5.52 2.8l1.2-1.96c-.66-.24-1.29-.55-1.88-.91l.46-.36c3.62 1.68 7.54 1.68 11.12 0l.47.36c-.6.36-1.23.67-1.9.91l1.2 1.96a18.2 18.2 0 0 0 5.53-2.8c.45-4.7-.77-8.76-3.08-12.35ZM8.5 15.2c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>Join the Discord</a><a class="releases-link" href="https://github.com/malikisherenot/xyzBot" target="_blank" rel="noreferrer">View source ↗</a></div></div>
+      <div class="download">
+        <div><h2>Get xyzBot</h2><p>Download the latest public Geode release</p></div>
+        <div class="actions action-stack">
+          <a class="btn primary" href="https://github.com/malikisherenot/xyzBot/releases/latest/download/itzmalikhere.xyzbot.geode"><img class="download-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACa0lEQVR4AXRTgXXrMAg8Mkm9SbrJzyb/T9J2kmQUb8K/O7BN4pQnwXEgkCX5gleJQTRuw8CBgMZtsEsTNoFzgwTFUdoapgqWdrhZGxPYekJiPt80UBCOGr2oO/37Odz5NvnUZ3xBjECwzjZi8Hklq0mDwU8cmDIaYGwsR04OftCEM4vuPg4+cHE/q6wdGaMky1hPfmIH5+aasOEduIbVm1VOauWcN/i0LGujnVpH5KQsqo2pYn7RndH5M2lS1cBMjLN+xi7VyqarnfAkOqfuwI67GLWqJ4n8sJ/SfeEuZKwY8+LusFJeZn2BSa8y0pXZC+hJarEKYZeq9sGcL3LMyZVWy2ysGJS9pPRp+ohuPDMtVCHuErOJcBUPKOfmelYoceHoZ4ohTkq9hJXqE4g1ARVkEwdBcXHyKzex0K9BQmDPolNfYKaj0yRWfvcnw7Rgkw4GeCwQt3ATAFVHIDkw/wMR3IUMdwhNYpak7qFC/BLIwuLGWBrTHCXpqIYmITAvWbvSdCCkW3H5ioCaPEgLL7TosGBhI6jGdSNGA5YBxav8BOlo5Ja70tNxLUgisjZWPEhRni7QRGD8ByjxgpnUuY7GVptesgVNj15Br3kT2x3YiacFzNxH7AiVk7C0MT6pDtYrspMPG+APXqR5s8bdsc3BA1dwC8zRXUFSd1CZPyI4v3gozOFp1IkUJslROBkrp3xEsoSwXw/xD/uwFPoOFAIeAdxAy1mj+DMuZuhO9F+d/+h9ewsI1BFBEnol3+T4HCPIBHHIUnHQAxTYMYAds6i+V8/3L4acX5GDTJd9NmJqY0ZwdbwRdS068R8AAP//Py6kUQAAAAZJREFUAwBqQK43GlrFoQAAAABJRU5ErkJggg==" alt="" aria-hidden="true"> Download mod</a>
+          <a class="btn discord-btn" href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.55 1.12a16.8 16.8 0 0 0-5.3 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.45 9.5.68 13.6 1.06 17.65a18.2 18.2 0 0 0 5.52 2.8l1.2-1.96c-.66-.24-1.29-.55-1.88-.91l.46-.36c3.62 1.68 7.54 1.68 11.12 0l.47.36c-.6.36-1.23.67-1.9.91l1.2 1.96a18.2 18.2 0 0 0 5.53-2.8c.45-4.7-.77-8.76-3.08-12.35ZM8.5 15.2c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.98 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>Join the Discord</a>
+          <a class="releases-link" href="https://github.com/malikisherenot/xyzBot" target="_blank" rel="noreferrer">View source ↗</a>
+        </div>
+      </div>
       <div class="notice"><strong>Showcase disclaimer:</strong> xyzBot is a cheat mod intended for showcase purposes. Do not use it to submit runs to leaderboards or lists that forbid bots</div>
     </section>
   </main>
 </div>
 
-<!-- Converter Page (Hidden by default, shown via menu) -->
 <div id="converter-page" class="wrap">
   <div class="eyebrow" style="text-align: center; margin-bottom: 12px;">WEB TOOL</div>
   <h2 style="text-align: center; margin-bottom: 30px;">Macro Converter</h2>
@@ -220,4 +338,123 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <label for="to">Convert to</label>
     <select id="to"></select>
     <button id="go" disabled>Convert</button>
-    <
+    <div id="msg"></div>
+  </div>
+  
+  <div style="text-align: center; margin-top: 40px;">
+    <a class="btn secondary" data-target="home" style="cursor:pointer;">← Back to Home</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>© xyzBot · Made by itzmalikhere</span>
+    <span><a href="https://github.com/malikisherenot/xyzBot">GitHub</a> · <a href="https://discord.gg/JYYKDxBPDg" target="_blank" rel="noreferrer">Discord</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const themeButton = document.getElementById('theme');
+  const menuButton = document.getElementById('menuBtn');
+  const dropdown = document.getElementById('dropdownMenu');
+  const mainPage = document.getElementById('main-page');
+  const converterPage = document.getElementById('converter-page');
+  const backToTopButton = document.getElementById('backToTop');
+
+  // Show the back-to-top button after the visitor scrolls down.
+  const updateBackToTop = () => {
+    backToTopButton?.classList.toggle('visible', window.scrollY > 400);
+  };
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  updateBackToTop();
+
+  backToTopButton?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Reveal feature and information cards gently as they enter the viewport.
+  const revealItems = document.querySelectorAll('.feature, .info');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('in-view'));
+  }
+
+
+  // Theme toggle
+  themeButton?.addEventListener('click', () => {
+    const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem('theme', nextTheme);
+    } catch (error) {
+      // The theme still changes for this page view if storage is unavailable.
+    }
+  });
+
+  // Dropdown menu
+  const closeMenu = () => {
+    dropdown?.classList.remove('show');
+    menuButton?.setAttribute('aria-expanded', 'false');
+  };
+
+  menuButton?.setAttribute('aria-controls', 'dropdownMenu');
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.addEventListener('click', () => {
+    const isOpen = dropdown?.classList.toggle('show') ?? false;
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.nav-left')) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  // Handle all links that use data-target (menu, brand, and Back to Home).
+  document.querySelectorAll('[data-target]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const target = link.dataset.target;
+      closeMenu();
+
+      if (target === 'converter') {
+        if (mainPage) mainPage.style.display = 'none';
+        if (converterPage) converterPage.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (mainPage) mainPage.style.display = 'block';
+      if (converterPage) converterPage.style.display = 'none';
+
+      if (target === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const section = document.getElementById(target);
+      if (section) {
+        requestAnimationFrame(() => {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
