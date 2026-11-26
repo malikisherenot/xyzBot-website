@@ -7,46 +7,135 @@
 <meta name="description" content="xyzBot — a Geometry Dash macro bot built with Geode. Record, replay, inspect and render your runs">
 <title>xyzBot — Geometry Dash Macro Bot</title>
 <link rel="icon" type="image/png" href="logo.png">
+<script>
+  /* Apply saved theme before first paint */
+  try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <style>
 @font-face{font-family:Roboto;src:url('Roboto-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:Roboto;src:url('Roboto-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:Roboto;src:url('Roboto-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
-:root{--bg:#ffffff;--panel:#ffffff;--panel2:#f7f7f7;--ink:#171717;--muted:#666666;--purple:#222222;--pink:#444444;--line:#00000018;--green:#333333}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+
+:root{
+  --bg:#ffffff; --panel:#ffffff; --panel2:#f7f7f7; --ink:#171717; --muted:#666666;
+  --purple:#222222; --pink:#444444; --line:#00000018; --green:#333333;
+  --accent: #6f63f5; --accent-2: #7f73ff; --err: #ff7b7b; --ok: #7fd99a;
+}
+:root[data-theme="dark"]{
+  --bg:#090711; --panel:#13111a; --panel2:#1a1822; --ink:#ffffff; --muted:#a0a0a0;
+  --purple:#d8b4ff; --pink:#f472b6; --line:#ffffff18; --green:#4ade80;
+  --accent: #7f73ff; --accent-2: #9d93ff; --err: #ff7b7b; --ok: #7fd99a;
+}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden;transition:background-color .3s ease, color .3s ease}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#00000005 1px,transparent 1px),linear-gradient(90deg,#00000005 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+:root[data-theme="dark"] body:before{background:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px)}
 a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header.wrap{position:relative;z-index:100}
 nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .nav-left{display:flex;align-items:center;gap:12px;position:relative}
 .menu-btn{background:none;border:1px solid transparent;color:var(--ink);cursor:pointer;padding:6px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.menu-btn:hover{background:#f0f0f0}
+.menu-btn:hover{background:var(--panel2)}
 .menu-btn svg{width:22px;height:22px}
-.dropdown{position:absolute;top:calc(100% + 10px);left:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;display:none;flex-direction:column;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,0.08);z-index:100;min-width:160px}
+.dropdown{position:absolute;top:calc(100% + 10px);left:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;flex-direction:column;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,0.1);z-index:1000;min-width:160px}
 .dropdown.show{display:flex}
-.dropdown a{padding:10px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink);transition:background .2s}
-.dropdown a:hover{background:#f5f5f5}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}.brand img{width:38px;height:38px;object-fit:contain}.brand span{font-size:19px}.brand small{font:11px Roboto,Arial,sans-serif;color:var(--purple);display:block;letter-spacing:.12em}
-.navlinks{display:flex;gap:30px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}
-.pill{font:11px Roboto,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#333;border:1px solid #00000024;background:#00000005;border-radius:99px;padding:8px 12px;display:inline-flex;align-items:center;gap:8px}
+.dropdown a{padding:10px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink);transition:background .2s; cursor:pointer;}
+.dropdown a:hover{background:var(--panel2)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;cursor:pointer}.brand img{width:38px;height:38px;object-fit:contain}.brand span{font-size:19px}.brand small{font:11px Roboto,Arial,sans-serif;color:var(--purple);display:block;letter-spacing:.12em}
+.navlinks{display:flex;gap:30px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--ink);cursor:pointer;}
 .hero{padding:80px 0 0;display:block}
 h1{font-size:clamp(54px,8vw,92px);line-height:.94;letter-spacing:-.075em;margin:24px 0 24px;font-weight:700}
-.gradient{background:none;color:#171717;-webkit-background-clip:initial;background-clip:initial}
+.gradient{background:none;color:var(--ink)}
 .lead{font-size:18px;color:var(--muted);max-width:570px;margin:0 0 30px}
-.actions{display:flex;gap:13px;flex-wrap:wrap}.action-stack{flex-direction:column;align-items:flex-start;gap:10px}.action-stack .btn{min-width:220px}.discord-btn{background:#fff;border:1px solid #00000025;color:#171717}.discord-btn:hover{background:#f4f4f4}.discord-btn svg{width:19px;height:19px}.releases-link{font:12px Roboto,Arial,sans-serif;color:#555;padding:2px 4px}.releases-link:hover{color:#000}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s transform,.2s box-shadow,.2s background}.btn:hover{transform:translateY(-3px)}.primary{background:#171717;color:#ffffff;border:1px solid #171717;box-shadow:0 8px 24px #00000018}.secondary{background:#ffffff;border-color:#00000030;color:#171717}.btn svg{width:17px;height:17px}
-.meta{display:flex;gap:22px;margin-top:24px;color:var(--muted);font:12px Roboto,Arial,sans-serif;flex-wrap:wrap}.meta b{color:#171717;font-weight:500}
-.strip{border-block:1px solid var(--line);background:#fafafa}.stripin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 0;color:var(--muted);font:12px Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.strip strong{color:#222}
+.actions{display:flex;gap:13px;flex-wrap:wrap}.action-stack{flex-direction:column;align-items:flex-start;gap:10px}.action-stack .btn{min-width:220px}.discord-btn{background:var(--panel);border:1px solid var(--line);color:var(--ink)}.discord-btn:hover{background:var(--panel2)}.discord-btn svg{width:19px;height:19px}.releases-link{font:12px Roboto,Arial,sans-serif;color:var(--muted);padding:2px 4px}.releases-link:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s transform,.2s box-shadow,.2s background;cursor:pointer}.btn:hover{transform:translateY(-3px)}.primary{background:var(--ink);color:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px var(--line)}.secondary{background:var(--panel);border-color:var(--line);color:var(--ink)}.btn svg{width:17px;height:17px}
+.meta{display:flex;gap:22px;margin-top:24px;color:var(--muted);font:12px Roboto,Arial,sans-serif;flex-wrap:wrap}.meta b{color:var(--ink);font-weight:500}
 section{padding:40px 0}.eyebrow{font:11px Roboto,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}h2{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.05em;margin:12px 0 14px}.sub{color:var(--muted);max-width:620px;margin:0}
 #features{padding-top:20px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0}.feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;min-height:205px;transition:.2s}.feature:hover{border-color:#555;transform:translateY(-4px)}.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#222;color:#fff;margin-bottom:20px}.ico svg{width:21px;height:21px}.feature h3{margin:0 0 7px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.modebox{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#fff,#f8f8f8)}.mode{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:15px}.mode:last-child{border:0}.mode b{font-size:14px}.mode span{font:11px Roboto,Arial,sans-serif;color:var(--purple)}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.chip{border:1px solid var(--line);background:#f7f7f7;border-radius:9px;padding:8px 11px;color:#444;font:12px Roboto,Arial,sans-serif}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:35px}.info{border:1px solid var(--line);background:#fafafa;border-radius:16px;padding:23px}.info h3{margin:0 0 12px}.info p{margin:0;color:var(--muted);font-size:14px}.key{font:12px Roboto,Arial,sans-serif;padding:5px 9px;border:1px solid #00000025;border-radius:6px;background:#f5f5f5;color:#171717;margin-right:8px}
-.download{padding:55px;border-radius:24px;border:1px solid #00000020;background:linear-gradient(135deg,#fff,#f7f7f7);display:flex;justify-content:space-between;align-items:center;gap:30px}.download h2{margin-top:10px}.download p{color:var(--muted);margin:0}.download .actions{flex-shrink:0}.download .action-stack{align-items:stretch}
-.notice{margin-top:18px;border-left:2px solid #777;padding:12px 16px;background:#f7f7f7;color:#c7bfd5;font-size:13px}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:#333}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0}.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:205px;transition:.2s}.feature:hover{border-color:var(--muted);transform:translateY(-4px)}.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--bg);margin-bottom:20px}.ico svg{width:21px;height:21px}.feature h3{margin:0 0 7px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.modebox{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,var(--panel),var(--panel2))}.mode{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:15px}.mode:last-child{border:0}.mode b{font-size:14px}.mode span{font:11px Roboto,Arial,sans-serif;color:var(--purple)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.chip{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 11px;color:var(--muted);font:12px Roboto,Arial,sans-serif}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:35px}.info{border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:23px}.info h3{margin:0 0 12px}.info p{margin:0;color:var(--muted);font-size:14px}.key{font:12px Roboto,Arial,sans-serif;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);margin-right:8px}
+.download{padding:55px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,var(--panel),var(--panel2));display:flex;justify-content:space-between;align-items:center;gap:30px}.download h2{margin-top:10px}.download p{color:var(--muted);margin:0}.download .actions{flex-shrink:0}.download .action-stack{align-items:stretch}
+.notice{margin-top:18px;border-left:2px solid var(--muted);padding:12px 16px;background:var(--panel2);color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:var(--ink)}
 @media(max-width:800px){.hero{padding:50px 0 0}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:30px}.download{padding:35px;display:block}.download .actions{margin-top:24px}}
 @media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}nav{height:70px}.navlinks{display:none}.brand small{display:none}.hero{padding-top:40px}h1{font-size:59px}.lead{font-size:16px}.grid,.info-grid{grid-template-columns:1fr}.feature{min-height:0}.stripin{gap:12px}.stripin span{width:45%}section{padding:30px 0}.download{padding:27px}}
-.btn.primary{background:#171717!important;color:#fff!important;border-color:#171717!important}.btn.primary svg{color:#fff!important}
+.btn.primary{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}.btn.primary svg{color:var(--bg)!important}
+
+/* ---- Theme Toggle ---- */
+.theme-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 100;
+  width: 60px; height: 32px; border-radius: 16px;
+  background: #e2e2ea; border: 1px solid #d0d0da;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px; cursor: pointer; transition: background-color 0.3s, border-color 0.3s;
+}
+:root[data-theme="dark"] .theme-toggle { background: #1a1a21; border-color: #2c2c36; }
+.theme-toggle:hover { border-color: var(--accent-2); }
+.theme-toggle .icon {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden;
+}
+.theme-toggle .moon { width: 6px; height: 6px; background: #aaa; color: transparent; margin-left: 10px; }
+:root[data-theme="dark"] .theme-toggle .moon { width: 24px; height: 24px; background: #0d0d10; color: #e0e0e0; margin-left: 0; }
+.theme-toggle .sun { width: 24px; height: 24px; background: #fff; color: #1b1b22; }
+:root[data-theme="dark"] .theme-toggle .sun { width: 6px; height: 6px; background: #555; color: transparent; margin-right: 10px; }
+.theme-toggle .icon svg { width: 14px; height: 14px; transition: opacity 0.3s; }
+.theme-toggle .moon svg { opacity: 0; }
+:root[data-theme="dark"] .theme-toggle .moon svg { opacity: 1; }
+.theme-toggle .sun svg { opacity: 1; }
+:root[data-theme="dark"] .theme-toggle .sun svg { opacity: 0; }
+
+/* ---- Converter View ---- */
+#converter-view { min-height: calc(100vh - 200px); }
+#converter-app {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+  padding: 30px; max-width: 500px; margin: 0 auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+#converter-app h3 { margin: 0 0 18px; font-size: 22px; letter-spacing: -.02em; }
+#converter-app #drop {
+  display: block; border: 1px dashed var(--muted); border-radius: 10px; padding: 26px 14px;
+  text-align: center; cursor: pointer; color: var(--muted); background: var(--panel2);
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+#converter-app #drop.over, #converter-app #drop:hover { border-color: var(--accent-2); color: var(--ink); }
+#converter-app input[type=file] { display: none; }
+#converter-app label { display: block; margin: 16px 0 6px; font-size: 13px; color: var(--muted); }
+#converter-app select, #converter-app button#go {
+  width: 100%; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel2); color: var(--ink); font: inherit;
+  transition: background-color .2s, border-color .2s;
+}
+#converter-app button#go { margin-top: 14px; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+#converter-app button#go:disabled { background: var(--panel2); border-color: var(--line); color: var(--muted); cursor: default; }
+#converter-app #msg { margin-top: 14px; min-height: 20px; font-size: 13px; color: var(--muted); word-break: break-word; }
+#converter-app #msg.err { color: var(--err); }
+#converter-app #msg.ok { color: var(--ok); }
 </style>
 </head>
 <body>
+
+<button id="theme" class="theme-toggle" type="button" aria-label="Toggle theme">
+  <div class="icon moon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </div>
+  <div class="icon sun">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </div>
+</button>
+
 <header class="wrap">
 <nav>
 <div class="nav-left">
@@ -54,15 +143,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
 </button>
 <div class="dropdown" id="dropdownMenu">
-<a href="#features">Features</a>
-<a href="#download">Downloads</a>
+<a id="menu-home">Home</a>
+<a id="menu-features">Features</a>
+<a id="menu-converter">Converter</a>
+<a id="menu-download">Downloads</a>
 </div>
-<a class="brand" href="#"><span>xyzBot<small>GEODE MOD · GD 2.2081</small></span></a>
+<a class="brand" id="brand-home"><span>xyzBot<small>GEODE MOD · GD 2.2081</small></span></a>
 </div>
-<div class="navlinks"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#download">Download</a></div>
-<a class="pill" href="https://github.com/malikisherenot/xyzBot" target="_blank" rel="noreferrer">GitHub ↗</a>
+<div class="navlinks"><a id="nav-features">Features</a><a id="nav-compatibility">Compatibility</a><a id="nav-download">Download</a></div>
+<!-- GitHub button removed -->
 </nav>
 </header>
+
+<div id="site-content">
 <main>
 <div class="wrap hero">
 <h1>All-in-one bot<br><span class="gradient">for geometry dash</span></h1>
@@ -103,27 +196,24 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <div class="notice"><strong>Showcase disclaimer:</strong> xyzBot is a cheat mod intended for showcase purposes. Do not use it to submit runs to leaderboards or lists that forbid bots</div>
 </section>
 </main>
-<footer><div class="wrap foot"><span>© xyzBot · Made by itzmalikhere</span><span><a href="https://github.com/malikisherenot/xyzBot">GitHub</a> · <a href="https://discord.gg/JYYKDxBPDg">Discord</a> · GPL-3.0</span></div></footer>
-<script>
-const menuBtn = document.getElementById('menuBtn');
-const dropdownMenu = document.getElementById('dropdownMenu');
+</div>
 
-menuBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  dropdownMenu.classList.toggle('show');
-});
-
-document.addEventListener('click', (e) => {
-  if (!dropdownMenu.contains(e.target) && !menuBtn.contains(e.target)) {
-    dropdownMenu.classList.remove('show');
-  }
-});
-
-dropdownMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    dropdownMenu.classList.remove('show');
-  });
-});
-</script>
-</body>
-</html>
+<!-- Converter View (Hidden by default) -->
+<div id="converter-view" style="display: none;">
+  <div class="wrap" style="padding-top: 60px; padding-bottom: 100px;">
+    <div class="eyebrow" style="text-align: center; margin-bottom: 12px;">WEB TOOL</div>
+    <h2 style="text-align: center; margin-bottom: 30px;">Macro Converter</h2>
+    <div id="converter-app">
+      <h3>xyz converter</h3>
+      <label id="drop" for="file">Drop a macro here or tap to choose one</label>
+      <input id="file" type="file">
+      <label for="to">Convert to</label>
+      <select id="to"></select>
+      <button id="go" disabled>Convert</button>
+      <div id="msg"></div>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <a class="btn secondary" id="back-home" style="cursor:pointer;">← Back to Home</a>
+    </div>
+  </div>
+</div>
