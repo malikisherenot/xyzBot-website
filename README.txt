@@ -2,7 +2,7 @@ xyzBot website
 ==============
 
 Files:
-- README.md (the file you're reading)
+- README.txt (the file you're reading)
 - converter.js
 - index.html
 - logo.png
