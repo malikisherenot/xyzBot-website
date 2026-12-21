@@ -1,10 +1,7 @@
 'use strict';
-/* xyzBot macro converter. Every format xyzBot can import  ->  .xyz   and   .xyz  ->  every one of them.
-   A macro is { tps, seed (BigInt), levelId, inputs: [{tick, button 1..3, down, p2}], tpsChanges: [{tick, tps}] }.
-   Position fixes (Frame Fixes, Input Fixes ...) are not converted, only the inputs, the TPS and the seed. */
-(function (root) {
 
-/* ---------------- reading helpers ---------------- */
+
+
 class Rd {
   constructor(u8) { this.d = u8; this.at = 0; this.fail = false; this.dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); }
   left() { return this.fail || this.at >= this.d.length ? 0 : this.d.length - this.at; }
@@ -37,7 +34,7 @@ function finish(m) {
   return m;
 }
 
-/* ---------------- .xyz ---------------- */
+
 const unzz = (z) => (z % 2 === 0 ? z / 2 : -(z + 1) / 2);
 
 function unlz(p, raw) {
@@ -101,7 +98,7 @@ const putV = (b, v) => { v = Number(v); while (v >= 128) { b.push((v % 128) | 12
 const putVBig = (b, v) => { v = BigInt(v); while (v >= 128n) { b.push(Number(v & 127n) | 128); v >>= 7n; } b.push(Number(v)); };
 const zz = (v) => (v >= 0 ? v * 2 : -v * 2 - 1);
 
-function lz(inp) {                               // same simple LZ the mod uses
+function lz(inp) {                              
   const out = []; const n = inp.length; const head = new Int32Array(1 << 16).fill(-1); let i = 0, lit = 0;
   const hash = (k) => (Math.imul(inp[k] | inp[k + 1] << 8 | inp[k + 2] << 16 | inp[k + 3] << 24, 2654435761) >>> 16);
   const flush = (to, ml, off) => { putV(out, to - lit); for (let k = lit; k < to; k++) out.push(inp[k]); putV(out, ml); if (ml) putV(out, off); };
@@ -134,7 +131,7 @@ function writeXyz(m) {
   return out;
 }
 
-/* ---------------- msgpack (for .gdr) ---------------- */
+
 function msgDecode(u8) {
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let p = 0;
   const str = (n) => { const s = dec.decode(u8.subarray(p, p + n)); p += n; return s; };
@@ -205,7 +202,7 @@ function msgEncode(v) {
   return Uint8Array.from(o);
 }
 
-/* ---------------- .gdr / .gdr.json / .echo.json ---------------- */
+
 function legacyOffset(bot, ver) {
   if (bot !== 'xdBot') return 0;
   if (ver && ver[0] === 'v') ver = ver.slice(1);
@@ -253,7 +250,7 @@ function readGdrObject(j) {
 
 function readGdr(d) {
   const first = d.findIndex((c) => c > 32);
-  if (first >= 0 && d[first] === 0x7b) { // JSON; big seeds are kept exactly
+  if (first >= 0 && d[first] === 0x7b) { 
     const text = dec.decode(d).replace(/"seed"\s*:\s*(\d{16,})/, '"seed":"$1"');
     const j = JSON.parse(text); if (typeof j.seed === 'string') j.seed = BigInt(j.seed);
     return readGdrObject(j);
@@ -277,7 +274,7 @@ function writeEchoJson(m) {
   return enc.encode(JSON.stringify(o, null, 1));
 }
 
-/* ---------------- .gdr2 ---------------- */
+
 function readGdr2(d) {
   const r = new Rd(d); r.at = 3;
   const str = () => { const n = r.leb(); if (r.fail || n > 0xFFFF || r.left() < n) { r.fail = true; return ''; } const s = dec.decode(d.subarray(r.at, r.at + n)); r.at += n; return s; };
@@ -322,7 +319,7 @@ function writeGdr2(m) {
   return Uint8Array.from(b);
 }
 
-/* ---------------- text formats: .xd .txt .csv ---------------- */
+
 function readXd(text) {
   const m = newMacro(); let mult = 1;
   for (let line of text.split('\n')) {
@@ -330,7 +327,7 @@ function readXd(text) {
     const a = line.split('|');
     if (a.length < 4) { const fps = parseFloat(a[0]); mult = a[0] === 'android' ? 4 : (fps > 0 ? 240 / fps : 1); continue; }
     const frame = Math.round((parseFloat(a[0]) || 0) * mult), btn = Math.trunc(parseFloat(a[2]) || 0);
-    if (a.length > 4 && a[4] === '1') continue;                      // a position line, not an input
+    if (a.length > 4 && a[4] === '1') continue;                      
     if (btn >= 1 && btn <= 3 && frame >= 0) m.inputs.push({ tick: frame, button: btn, down: a[1] === '1', p2: a[3] === '1' });
   }
   return finish(m);
@@ -339,7 +336,7 @@ const writeXd = (m) => enc.encode(m.tps + '\n' + m.inputs.map((i) => `${i.tick}|
 
 function readText(text) {
   const lines = text.split('\n'); const firstLine = lines.find((l) => l.trim() && l.trim() !== '\r');
-  if (firstLine && /^\s*[\d.]+\s*$/.test(firstLine)) {                   // plain echo: fps, then "frame hold player"
+  if (firstLine && /^\s*[\d.]+\s*$/.test(firstLine)) {                   
     const t = text.trim().split(/\s+/).map(Number);
     if (t[0] >= 1 && (t.length - 1) % 3 === 0) {
       const m = newMacro(); m.tps = Math.round(t[0]);
@@ -361,7 +358,6 @@ function readText(text) {
 const writeTxt = (m) => enc.encode(`tps=${m.tps}\n` + m.inputs.map((i) => `${i.tick} ${i.button} ${i.down ? 1 : 0} ${i.p2 ? 1 : 0}`).join('\n') + '\n');
 const writeCsv = (m) => enc.encode(`tps=${m.tps}\n` + m.inputs.map((i) => `${i.tick},${i.button},${i.down ? 1 : 0},${i.p2 ? 1 : 0}`).join('\n') + '\n');
 
-/* ---------------- .slc (Silicate) ---------------- */
 function readSlc(d) {
   const tag = dec.decode(d.subarray(0, 8));
   if (tag === 'SLC3RPLY') return readSlc3(d);
@@ -444,7 +440,7 @@ function readSlc1(d) {
   if (d.length >= 12 + 4 * len + 8) m.seed = r.big(8);
   return finish(m);
 }
-function writeSlc(m) {       // the simple v1 layout: tps, count, one 32 bit state per input, seed
+function writeSlc(m) {       
   const out = new Uint8Array(12 + 4 * m.inputs.length + 8); const dv = new DataView(out.buffer);
   dv.setFloat64(0, m.tps, true); dv.setUint32(8, m.inputs.length, true);
   m.inputs.forEach((i, k) => dv.setUint32(12 + 4 * k, ((i.tick * 16) + (i.p2 ? 8 : 0) + (i.button << 1) + (i.down ? 1 : 0)) >>> 0, true));
@@ -452,7 +448,7 @@ function writeSlc(m) {       // the simple v1 layout: tps, count, one 32 bit sta
   return out;
 }
 
-/* ---------------- .tcm (TCBot) ---------------- */
+
 const TCM_HEAD = [0x9f, 0x88, 0x89, 0x84, 0x9f, 0x3b, 0x1d, 0xd8, 0xcc, 0xa1, 0x86, 0x8a, 0x88, 0x99, 0x84, 0x00];
 function readTcm(d) {
   if (d.length < 80 || TCM_HEAD.some((c, i) => d[i] !== c)) throw new Error('Not a TCBot macro');
@@ -501,7 +497,7 @@ function writeTcm(m) {
   return Uint8Array.from(b);
 }
 
-/* ---------------- old .echo ---------------- */
+
 function readEchoLegacy(d) {
   for (const sb of [32, 24]) for (const meta of [true, false]) { const m = parseEchoLegacy(d, sb, meta); if (m) { try { return finish(m); } catch (e) { /* try the next layout */ } } }
   throw new Error('Unsupported .echo: only the old SIMPLE / DEBUG / META .echo can be read. Export new ones from Echo as .echo.json, .gdr or .slc');
@@ -527,7 +523,7 @@ function parseEchoLegacy(d, sb, withMeta) {
   }
   return r.fail ? null : m;
 }
-function writeEchoLegacy(m) {   // the META layout: 32 byte string header, fps, end x, meta, then 6 bytes per input
+function writeEchoLegacy(m) {   
   const out = new Uint8Array(32 + 8 + 16 + 6 * m.inputs.length); const dv = new DataView(out.buffer);
   out.set(enc.encode('META'), 0); dv.setBigUint64(16, 4n, true); dv.setBigUint64(24, 15n, true);
   dv.setFloat32(32, m.tps, true); dv.setFloat32(36, 0, true); dv.setFloat64(40, 0, true); dv.setInt32(48, 0, true); dv.setInt32(52, 0, true);
@@ -535,7 +531,7 @@ function writeEchoLegacy(m) {   // the META layout: 32 byte string header, fps, 
   return out;
 }
 
-/* ---------------- .omega ---------------- */
+
 function readOmega(d) {
   if (d.length < 8 || dec.decode(d.subarray(0, 5)) !== 'OMEGA') throw new Error('Not an OMEGA macro');
   if (d[5] !== 1) throw new Error('Unsupported OMEGA version');
@@ -558,7 +554,7 @@ function writeOmega(m) {
   return Uint8Array.from(b);
 }
 
-/* ---------------- detection and the public functions ---------------- */
+
 const FORMATS = [
   { id: 'xyz', ext: '.xyz', label: '.xyz (xyzBot)', write: writeXyz },
   { id: 'gdr.json', ext: '.gdr.json', label: '.gdr.json (GDR JSON)', write: writeGdrJson },
