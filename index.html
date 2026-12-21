@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 #converter-app #msg.err { color: var(--err); }
 #converter-app #msg.ok { color: var(--ok); }
 
-/* Tighter vertical spacing between page sections */
+
 .hero { padding-top: 36px; }
 h1 { margin-top: 14px; margin-bottom: 16px; }
 .lead { margin-bottom: 20px; }
@@ -137,7 +137,7 @@ footer { margin-top: 18px; padding: 18px 0; }
   footer { margin-top: 16px; }
 }
 
-/* Supplied download icon */
+
 .btn.primary .download-icon {
   width: 17px;
   height: 17px;
@@ -148,7 +148,7 @@ footer { margin-top: 18px; padding: 18px 0; }
   filter: invert(1);
 }
 
-/* Floating back-to-top button */
+
 #backToTop {
   position: fixed;
   right: 22px;
@@ -183,7 +183,7 @@ footer { margin-top: 18px; padding: 18px 0; }
 }
 
 
-/* Subtle interface animations */
+
 @keyframes riseIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -364,7 +364,7 @@ footer { margin-top: 18px; padding: 18px 0; }
   const converterPage = document.getElementById('converter-page');
   const backToTopButton = document.getElementById('backToTop');
 
-  // Show the back-to-top button after the visitor scrolls down.
+  
   const updateBackToTop = () => {
     backToTopButton?.classList.toggle('visible', window.scrollY > 400);
   };
@@ -375,7 +375,7 @@ footer { margin-top: 18px; padding: 18px 0; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // Reveal feature and information cards gently as they enter the viewport.
+  
   const revealItems = document.querySelectorAll('.feature, .info');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -391,19 +391,19 @@ footer { margin-top: 18px; padding: 18px 0; }
     revealItems.forEach((item) => item.classList.add('in-view'));
   }
 
-
-  // Theme toggle
+  
+  
   themeButton?.addEventListener('click', () => {
     const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = nextTheme;
     try {
       localStorage.setItem('theme', nextTheme);
     } catch (error) {
-      // The theme still changes for this page view if storage is unavailable.
+      
     }
   });
 
-  // Dropdown menu
+  
   const closeMenu = () => {
     dropdown?.classList.remove('show');
     menuButton?.setAttribute('aria-expanded', 'false');
@@ -424,7 +424,7 @@ footer { margin-top: 18px; padding: 18px 0; }
     if (event.key === 'Escape') closeMenu();
   });
 
-  // Handle all links that use data-target (menu, brand, and Back to Home).
+
   document.querySelectorAll('[data-target]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
@@ -455,7 +455,7 @@ footer { margin-top: 18px; padding: 18px 0; }
     });
   });
 
-  // Macro converter UI: connect the page controls to converter.js.
+  
   const converterFile = document.getElementById('file');
   const converterDrop = document.getElementById('drop');
   const converterSelect = document.getElementById('to');
